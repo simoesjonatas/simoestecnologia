@@ -10,11 +10,11 @@ SITE = {
     "domain": "https://simoesti.com.br",
     "title": "Simões Tecnologia | Sistemas personalizados para empresas",
     "description": (
-        "Desenvolvimento de sistemas web e mobile sob medida: cardápio digital e pedidos, "
+        "Desenvolvimento de sistemas web e aplicativos para iOS e Android sob medida: cardápio digital e pedidos, "
         "atendimento e CRM no WhatsApp, cobranças, controle de produção, condomínios, "
         "igrejas e eventos."
     ),
-    "asset_version": "20261203-1",
+    "asset_version": "20261203-2",
     "email": "",
     "whatsapp_number": WHATSAPP_NUMBER,
     "whatsapp_url": f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(WHATSAPP_MESSAGE)}",
@@ -334,7 +334,8 @@ SOLUTIONS = [
         "icon": "EV",
         "accent": "violet",
         "short_description": (
-            "Sistema criado para organizar voluntários, equipes, eventos e escalas da PIBVP."
+            "Sistema com aplicativo para iOS e Android, criado para organizar voluntários, "
+            "equipes, eventos e escalas da PIBVP."
         ),
         "problem": (
             "Equipes, eventos e escalas organizados por mensagens soltas dificultam "
@@ -342,10 +343,11 @@ SOLUTIONS = [
         ),
         "solution": (
             "O Connect PIBVP organiza usuários, equipes, eventos, escalas e confirmações "
-            "em um fluxo claro para comunidades e organizações."
+            "em um fluxo claro, com aplicativo para iPhone e Android na mão de cada voluntário."
         ),
         "highlight": "Equipes, eventos e confirmações em um ambiente centralizado.",
         "features": [
+            "Aplicativo para iOS (Apple) e Android",
             "Cadastro de usuários",
             "Organização de equipes",
             "Criação de eventos",
@@ -372,7 +374,7 @@ SOLUTIONS = [
             "title": "Agenda de equipes",
             "primary": "Escala publicada",
             "rows": ["Equipe organizada", "Evento agendado", "Participação confirmada"],
-            "tags": ["Equipes", "Eventos", "Notificações"],
+            "tags": ["iOS e Android", "Equipes", "Eventos"],
         },
     },
     {
@@ -593,8 +595,11 @@ SERVICES = [
         "text": "Sistemas administrativos, portais, dashboards, APIs e plataformas empresariais.",
     },
     {
-        "title": "Aplicativos e soluções mobile",
-        "text": "Aplicações adaptadas para celulares, tablets, totens e operações em campo.",
+        "title": "Aplicativos para iOS e Android",
+        "text": (
+            "Aplicativos para iPhone (Apple) e Android, como o app de escalas do Connect PIBVP, "
+            "além de soluções para tablets, totens e operações em campo."
+        ),
     },
     {
         "title": "Integrações e automações",
