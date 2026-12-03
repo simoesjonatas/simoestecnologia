@@ -6,7 +6,14 @@
             <p>Produtos digitais construídos para substituir controles manuais por fluxos rastreáveis, organizados e preparados para evolução.</p>
         </div>
 
-        <div class="solutions-grid">
+        <div class="solution-filters reveal" role="group" aria-label="Filtrar soluções por área" data-solution-filters>
+            <button class="filter-chip is-active" type="button" data-filter="todas" aria-pressed="true">Todas <span>{{ solutions|length }}</span></button>
+            {% for category in solution_categories %}
+                <button class="filter-chip" type="button" data-filter="{{ category.key }}" aria-pressed="false">{{ category.label }}</button>
+            {% endfor %}
+        </div>
+
+        <div class="solutions-grid" data-solutions-grid>
             {% for solution in solutions %}
                 {% include "components/solution_card.html" %}
             {% endfor %}

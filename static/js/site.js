@@ -62,6 +62,31 @@
         });
     }
 
+    const filterBar = document.querySelector("[data-solution-filters]");
+    const solutionsGrid = document.querySelector("[data-solutions-grid]");
+    if (filterBar && solutionsGrid) {
+        const chips = filterBar.querySelectorAll("[data-filter]");
+        const cards = solutionsGrid.querySelectorAll("[data-category]");
+
+        filterBar.addEventListener("click", function (event) {
+            const chip = event.target.closest("[data-filter]");
+            if (!chip) return;
+            const filter = chip.dataset.filter;
+
+            chips.forEach(function (item) {
+                const active = item === chip;
+                item.classList.toggle("is-active", active);
+                item.setAttribute("aria-pressed", String(active));
+            });
+
+            cards.forEach(function (card) {
+                const show = filter === "todas" || card.dataset.category === filter;
+                card.hidden = !show;
+                if (show) card.classList.add("is-visible");
+            });
+        });
+    }
+
     const contactForm = document.querySelector("[data-contact-form]");
     if (!contactForm) return;
 

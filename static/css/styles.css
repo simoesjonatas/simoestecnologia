@@ -1,4 +1,9 @@
 :root {
+    --red: #d8483b;
+    --teal: #0d9488;
+    --rose: #d2457c;
+    --orange: #dd6b20;
+    --indigo: #4f5bd5;
     --ink: #0f172a;
     --muted: #475569;
     --soft: #f4f7fb;
@@ -661,7 +666,93 @@ button {
     --accent-soft: rgba(217, 144, 24, 0.12);
 }
 
+.accent-red,
+.solution-card.accent-red {
+    --accent: var(--red);
+    --accent-soft: rgba(216, 72, 59, 0.11);
+}
+
+.accent-teal,
+.solution-card.accent-teal {
+    --accent: var(--teal);
+    --accent-soft: rgba(13, 148, 136, 0.11);
+}
+
+.accent-rose,
+.solution-card.accent-rose {
+    --accent: var(--rose);
+    --accent-soft: rgba(210, 69, 124, 0.11);
+}
+
+.accent-orange,
+.solution-card.accent-orange {
+    --accent: var(--orange);
+    --accent-soft: rgba(221, 107, 32, 0.12);
+}
+
+.accent-indigo,
+.solution-card.accent-indigo {
+    --accent: var(--indigo);
+    --accent-soft: rgba(79, 91, 213, 0.12);
+}
+
+.solution-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.filter-chip:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.filter-chip:focus-visible {
+    outline: 3px solid rgba(20, 84, 212, 0.35);
+    outline-offset: 2px;
+}
+
+.filter-chip.is-active {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #ffffff;
+}
+
+.filter-chip span {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+    font-size: 0.82rem;
+}
+
+.filter-chip.is-active span {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.solution-card[hidden] {
+    display: none;
+}
+
 .solution-card .solution-icon,
+.mockup[class*="accent-"] .mockup-toolbar span:first-child,
 .mockup.accent-blue .mockup-toolbar span:first-child,
 .mockup.accent-cyan .mockup-toolbar span:first-child,
 .mockup.accent-green .mockup-toolbar span:first-child,
@@ -1139,8 +1230,6 @@ button {
 }
 
 .mockup {
-    --accent: var(--cyan);
-    --accent-soft: rgba(6, 167, 200, 0.12);
     overflow: hidden;
     background: #ffffff;
     box-shadow: var(--shadow-strong);

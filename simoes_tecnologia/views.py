@@ -127,11 +127,5 @@ def sitemap_xml(request):
 
 
 def _initial_solution_type(slug):
-    mapping = {
-        "encomendas-condominio": "gestao-encomendas",
-        "gestao-cobrancas": "gestao-cobrancas",
-        "fabriq": "fabriq",
-        "connect-pibvp": "gestao-escalas",
-        "ebf-checkin": "controle-entrada-saida",
-    }
-    return mapping.get(slug, "sistema-personalizado")
+    solution = get_solution(slug)
+    return (solution or {}).get("contact_choice", "sistema-personalizado")

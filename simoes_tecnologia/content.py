@@ -3,17 +3,18 @@ from urllib.parse import quote
 
 
 WHATSAPP_NUMBER = "5521971347985"
-WHATSAPP_MESSAGE = "Ola, quero conversar sobre uma solucao personalizada para minha organizacao."
+WHATSAPP_MESSAGE = "Olá, quero conversar sobre uma solução personalizada para minha organização."
 
 SITE = {
     "name": "Simões Tecnologia",
     "domain": "https://simoesti.com.br",
     "title": "Simões Tecnologia | Sistemas personalizados para empresas",
     "description": (
-        "Desenvolvimento de sistemas web e mobile, automação de processos, "
-        "controle de produção, gestão de cobranças, escalas, condomínios e eventos."
+        "Desenvolvimento de sistemas web e mobile sob medida: cardápio digital e pedidos, "
+        "atendimento e CRM no WhatsApp, cobranças, controle de produção, condomínios, "
+        "igrejas e eventos."
     ),
-    "asset_version": "20260726-1",
+    "asset_version": "20261203-1",
     "email": "",
     "whatsapp_number": WHATSAPP_NUMBER,
     "whatsapp_url": f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(WHATSAPP_MESSAGE)}",
@@ -29,11 +30,16 @@ NAV_ITEMS = [
 
 CONTACT_SOLUTION_CHOICES = [
     ("sistema-personalizado", "Desenvolvimento de sistema personalizado"),
+    ("pedenexo", "Cardápio digital e pedidos - PedeNexo"),
+    ("lead-nexo", "Atendimento e CRM no WhatsApp - Lead Nexo"),
     ("gestao-encomendas", "Gestão de encomendas"),
     ("gestao-cobrancas", "Gestão de cobranças"),
     ("fabriq", "Controle de fábrica - Fabriq"),
     ("gestao-escalas", "Gestão de escalas"),
     ("controle-entrada-saida", "Controle de entrada e saída"),
+    ("acolhimento", "Acolhimento e acompanhamento de pessoas"),
+    ("cantina", "Pedidos para cantina e eventos"),
+    ("presenca-facial", "Presença por reconhecimento facial"),
     ("integracao-automacao", "Integração ou automação"),
     ("consultoria-tecnica", "Consultoria técnica"),
     ("outro", "Outro"),
@@ -57,9 +63,122 @@ PILLARS = [
     },
 ]
 
+SOLUTION_CATEGORIES = [
+    {"key": "vendas", "label": "Vendas e atendimento"},
+    {"key": "operacao", "label": "Operação e gestão"},
+    {"key": "comunidades", "label": "Igrejas e comunidades"},
+]
+
 SOLUTIONS = [
     {
+        "slug": "pedenexo",
+        "category": "vendas",
+        "contact_choice": "pedenexo",
+        "name": "PedeNexo",
+        "subtitle": "Cardápio digital e pedidos para foodservice",
+        "icon": "PN",
+        "accent": "red",
+        "short_description": (
+            "Plataforma multiloja para cardápio digital, pedidos, entrega e operação "
+            "de restaurantes, lanchonetes e deliveries."
+        ),
+        "problem": (
+            "Pedidos recebidos por mensagens soltas geram erros de anotação, demora no "
+            "atendimento e pouca visibilidade sobre o que está em preparo, em entrega ou pago."
+        ),
+        "solution": (
+            "O PedeNexo oferece uma loja própria com cardápio, carrinho e checkout, e um "
+            "painel para o lojista acompanhar cada pedido do recebimento à entrega."
+        ),
+        "highlight": "Do cardápio ao pedido entregue, em um único fluxo.",
+        "features": [
+            "Cardápio digital com link próprio da loja",
+            "Produtos com variações e complementos",
+            "Carrinho e checkout pelo celular",
+            "Cobrança via Pix",
+            "Áreas e taxas de entrega",
+            "Acompanhamento do pedido pelo cliente",
+            "Painel de operação com impressão de pedidos",
+            "Avisos do pedido pelo WhatsApp",
+            "Relatórios de vendas e produtos",
+            "Várias marcas e lojas na mesma conta",
+            "Perfis de acesso por função",
+        ],
+        "audience": [
+            "Restaurantes",
+            "Lanchonetes e pizzarias",
+            "Deliveries",
+            "Redes com várias lojas",
+        ],
+        "benefits": [
+            "Menos erros na anotação dos pedidos",
+            "Canal próprio de vendas para a loja",
+            "Operação e entrega acompanhadas em tempo real",
+        ],
+        "mockup": {
+            "title": "Pedidos da loja",
+            "primary": "Pedido em preparo",
+            "rows": ["Pedido recebido", "Pagamento confirmado", "Saiu para entrega"],
+            "tags": ["Cardápio", "Pix", "Entrega"],
+        },
+    },
+    {
+        "slug": "lead-nexo",
+        "category": "vendas",
+        "contact_choice": "lead-nexo",
+        "name": "Lead Nexo",
+        "subtitle": "Atendimento e CRM no WhatsApp",
+        "icon": "LN",
+        "accent": "teal",
+        "short_description": (
+            "Central de atendimento pelo WhatsApp com vários atendentes, funil de leads, "
+            "cadastro de clientes e agenda em um só lugar."
+        ),
+        "problem": (
+            "Quando o WhatsApp da empresa fica em um único celular, conversas se perdem, "
+            "ninguém sabe quem está atendendo quem e os leads ficam sem acompanhamento."
+        ),
+        "solution": (
+            "O Lead Nexo conecta os números da empresa e distribui as conversas entre a "
+            "equipe, ligando cada contato ao seu cadastro, ao funil de vendas e à agenda."
+        ),
+        "highlight": "Atendimento, leads e agenda no mesmo painel.",
+        "features": [
+            "Conexão de números por QR Code",
+            "Central de conversas em tempo real",
+            "Fotos, áudios, vídeos e documentos",
+            "Assumir, transferir e finalizar atendimentos",
+            "Departamentos e distribuição automática",
+            "Notas internas e respostas rápidas",
+            "Cadastro de clientes",
+            "Funil de leads com valor estimado",
+            "Histórico de cada lead",
+            "Agenda de compromissos",
+            "Dashboard de atendimento",
+            "Várias empresas e unidades",
+        ],
+        "audience": [
+            "Equipes comerciais",
+            "Centrais de atendimento",
+            "Clínicas e prestadores de serviço",
+            "Empresas com várias unidades",
+        ],
+        "benefits": [
+            "Nenhuma conversa sem responsável",
+            "Histórico do cliente sempre à mão",
+            "Visão do funil e do desempenho da equipe",
+        ],
+        "mockup": {
+            "title": "Central de atendimento",
+            "primary": "Conversa em atendimento",
+            "rows": ["Nova conversa na fila", "Lead qualificado", "Retorno agendado"],
+            "tags": ["WhatsApp", "Funil", "Agenda"],
+        },
+    },
+    {
         "slug": "encomendas-condominio",
+        "category": "operacao",
+        "contact_choice": "gestao-encomendas",
         "name": "CondoEntrega",
         "subtitle": "Gestão de encomendas para condomínios",
         "icon": "CE",
@@ -107,6 +226,8 @@ SOLUTIONS = [
     },
     {
         "slug": "gestao-cobrancas",
+        "category": "operacao",
+        "contact_choice": "gestao-cobrancas",
         "name": "Gestão de Cobranças",
         "subtitle": "Controle financeiro centralizado",
         "icon": "R$",
@@ -154,6 +275,8 @@ SOLUTIONS = [
     },
     {
         "slug": "fabriq",
+        "category": "operacao",
+        "contact_choice": "fabriq",
         "name": "Fabriq",
         "subtitle": "Controle digital das etapas de produção",
         "icon": "FQ",
@@ -204,6 +327,8 @@ SOLUTIONS = [
     },
     {
         "slug": "connect-pibvp",
+        "category": "comunidades",
+        "contact_choice": "gestao-escalas",
         "name": "Connect PIBVP",
         "subtitle": "Gerenciamento de equipes e escalas",
         "icon": "EV",
@@ -252,6 +377,8 @@ SOLUTIONS = [
     },
     {
         "slug": "ebf-checkin",
+        "category": "comunidades",
+        "contact_choice": "controle-entrada-saida",
         "name": "EBF Check-in",
         "subtitle": "Entrada e saída segura de crianças",
         "icon": "QR",
@@ -300,6 +427,162 @@ SOLUTIONS = [
             "primary": "Identificação gerada",
             "rows": ["Criança cadastrada", "Responsável autorizado", "Checkout registrado"],
             "tags": ["QR Code", "Turmas", "Etiquetas"],
+        },
+    },
+    {
+        "slug": "acolhimento-pibvp",
+        "category": "comunidades",
+        "contact_choice": "acolhimento",
+        "name": "Acolhimento PIBVP",
+        "subtitle": "Acolhimento e acompanhamento de pessoas",
+        "icon": "AC",
+        "accent": "rose",
+        "short_description": (
+            "Sistema para cadastrar visitantes, acompanhar cada pessoa e manter o contato "
+            "pelo WhatsApp de forma organizada."
+        ),
+        "problem": (
+            "Fichas em papel e contatos espalhados em celulares fazem com que visitantes "
+            "fiquem sem retorno e a equipe não saiba quem já foi acompanhado."
+        ),
+        "solution": (
+            "O sistema reúne o cadastro, a linha do tempo de cada pessoa, as mensagens e a "
+            "agenda de atendimentos, com cada caso atribuído a um responsável da equipe."
+        ),
+        "highlight": "Do primeiro contato ao acompanhamento, sem ninguém esquecido.",
+        "features": [
+            "Cadastro de visitantes por QR Code",
+            "Ficha e linha do tempo de cada pessoa",
+            "Mensagens de boas-vindas pelo WhatsApp",
+            "Fila e envio de mensagens em massa",
+            "Atendimento automático com apoio de IA",
+            "Questionários personalizados",
+            "Agenda de atendimentos de gabinete",
+            "Distribuição de responsáveis por rodízio",
+            "Painel da equipe",
+            "Relatórios e exportação",
+            "Usuários e permissões",
+        ],
+        "audience": [
+            "Igrejas",
+            "Ministérios de acolhimento",
+            "Comunidades",
+            "Organizações com atendimento a pessoas",
+        ],
+        "benefits": [
+            "Retorno rápido a cada visitante",
+            "Histórico completo de cada pessoa",
+            "Equipe coordenada, sem contatos duplicados",
+        ],
+        "mockup": {
+            "title": "Ficha de acolhimento",
+            "primary": "Primeiro contato registrado",
+            "rows": ["Cadastro pelo QR Code", "Boas-vindas enviadas", "Atendimento agendado"],
+            "tags": ["Pessoas", "WhatsApp", "Agenda"],
+        },
+    },
+    {
+        "slug": "cantina-relig",
+        "category": "comunidades",
+        "contact_choice": "cantina",
+        "name": "Cantina Relig",
+        "subtitle": "Pedidos, cozinha e estoque da cantina",
+        "icon": "CR",
+        "accent": "orange",
+        "short_description": (
+            "Sistema de pedidos para cantina, do cardápio no celular ao painel da cozinha, "
+            "com caixa, balcão de retirada e controle de estoque."
+        ),
+        "problem": (
+            "Em dias de evento a cantina forma fila, as comandas em papel se perdem e "
+            "ninguém sabe ao certo o que já foi pago, preparado ou entregue."
+        ),
+        "solution": (
+            "A Cantina Relig organiza o pedido em etapas: o cliente escolhe no cardápio, o "
+            "caixa confirma o pagamento, a cozinha prepara e o painel avisa quando está pronto."
+        ),
+        "highlight": "Pedido, pagamento, preparo e retirada no mesmo fluxo.",
+        "features": [
+            "Cardápio digital para o cliente pedir pelo celular",
+            "Pedidos no caixa com confirmação de pagamento",
+            "Painel da cozinha",
+            "Painel de TV com pedidos em preparo e prontos",
+            "Balcão de retirada",
+            "Combos com opções de escolha",
+            "Consumo no local ou para viagem",
+            "Controle de estoque com entradas e saídas",
+            "Cadastro de produtos e categorias",
+            "Resumo de vendas do dia",
+            "Usuários por função",
+        ],
+        "audience": [
+            "Cantinas de igrejas",
+            "Eventos e conferências",
+            "Lanchonetes",
+            "Equipes de voluntários",
+        ],
+        "benefits": [
+            "Filas menores em dias de evento",
+            "Cozinha e balcão sincronizados",
+            "Estoque e vendas sob controle",
+        ],
+        "mockup": {
+            "title": "Painel da cantina",
+            "primary": "Pedido pronto para retirada",
+            "rows": ["Pagamento confirmado", "Enviado à cozinha", "Retirado no balcão"],
+            "tags": ["Cardápio", "Cozinha", "Estoque"],
+        },
+    },
+    {
+        "slug": "pibvp-cuida",
+        "category": "comunidades",
+        "contact_choice": "presenca-facial",
+        "name": "PIBVP Cuida",
+        "subtitle": "Presença por reconhecimento facial",
+        "icon": "PC",
+        "accent": "indigo",
+        "short_description": (
+            "Sistema que registra a presença nos cultos por reconhecimento facial e mostra "
+            "quem está há tempo sem vir, para o acolhimento entrar em contato."
+        ),
+        "problem": (
+            "Em comunidades grandes é difícil perceber quem deixou de frequentar ou quem "
+            "está chegando pela primeira vez, e as listas manuais não acompanham o ritmo."
+        ),
+        "solution": (
+            "O PIBVP Cuida lê as câmeras apenas nos horários de culto, marca a presença de "
+            "quem foi reconhecido e entrega ao acolhimento a lista de ausentes e de rostos novos."
+        ),
+        "highlight": "Cuidado com as pessoas a partir de dados de presença.",
+        "features": [
+            "Presença automática por câmeras",
+            "Leitura somente nos horários de culto",
+            "Lista de ausentes com atalho para WhatsApp",
+            "Identificação de visitantes e rostos novos",
+            "Cadastro de pessoas e fotos",
+            "Presença manual",
+            "Registro dos contatos do acolhimento",
+            "Agenda de cultos e cadastro de câmeras",
+            "Usuários com permissões por área",
+            "Exclusão completa de dados de uma pessoa",
+            "Descarte automático de rostos não identificados",
+        ],
+        "audience": [
+            "Igrejas",
+            "Ministérios de acolhimento",
+            "Comunidades",
+            "Organizações com encontros recorrentes",
+        ],
+        "benefits": [
+            "Ausências percebidas a tempo",
+            "Visitantes identificados e acolhidos",
+            "Acesso restrito por permissão",
+        ],
+        "mockup": {
+            "title": "Presença no culto",
+            "primary": "Presenças registradas",
+            "rows": ["Culto em andamento", "Visitante a identificar", "Ausente há 21 dias"],
+            "tags": ["Presença", "Ausentes", "Visitantes"],
         },
     },
 ]
@@ -379,6 +662,7 @@ def get_site_context():
         "site": SITE,
         "nav_items": NAV_ITEMS,
         "solutions": SOLUTIONS,
+        "solution_categories": SOLUTION_CATEGORIES,
         "services": SERVICES,
         "pillars": PILLARS,
         "process_steps": PROCESS_STEPS,
